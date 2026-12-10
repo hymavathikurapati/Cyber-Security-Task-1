@@ -1,0 +1,27 @@
+# Security Risk Analysis – Nmap Scan
+
+## 1. Port 135 – MSRPC
+**Purpose:** Used by Windows for Remote Procedure Call services.
+
+**Potential Risk:** If exposed to untrusted networks, it may allow unauthorized interaction with Windows services.
+
+**Recommendation:** Restrict access using Windows Firewall.
+
+## 2. Port 445 – Microsoft-DS
+**Purpose:** Used for Windows SMB file and printer sharing.
+
+**Potential Risk:** Improperly secured SMB services may expose shared files and systems.
+
+**Recommendation:** Disable unnecessary file sharing and restrict SMB access using firewall rules.
+
+## 3. Port 9080 – GLRPC
+**Purpose:** Nmap identifies this port with the service name GLRPC. The actual application has not yet been verified.
+
+**Potential Risk:** An unknown service may expose an application interface if accessible to unauthorized users.
+
+**Recommendation:** Identify the application using this port and restrict access if unnecessary.
+
+## Conclusion
+The Nmap localhost scan identified three open TCP ports: 135, 445 and 9080. These services should be reviewed and protected using appropriate security configurations.
+ss
+Note: This scan was performed on the local computer (127.0.0.1). It does not establish whether these ports are accessible from other devices on the PG Wi-Fi network.
